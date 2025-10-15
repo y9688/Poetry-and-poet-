@@ -1,0 +1,29 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ poet.name }} - شعر وشاعر{% endblock %}
+
+{% block content %}
+    <div class="poet-profile">
+        {% if poet.image_url %}
+            <img src="{{ poet.image_url }}" alt="صورة الشاعر {{ poet.name }}" class="poet-image">
+        {% endif %}
+        <h2>{{ poet.name }}</h2>
+        {% if poet.bio %}
+            <p class="poet-bio">{{ poet.bio }}</p>
+        {% endif %}
+        {% if poet.era_id %}
+            <p>العصر: <a href="{{ url_for('era_detail', era_id=poet.era_id) }}">{{ poet.era_name }}</a></p>
+        {% endif %}
+
+        <h3>قصائد الشاعر</h3>
+        <ul class="poem-list">
+            {% for poem in poems %}
+                <li><a href="{{ url_for('poem_detail', poem_id=poem.id) }}">{{ poem.title }}</a></li>
+            {% else %}
+                <li>لا توجد قصائد لهذا الشاعر بعد.</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}
+

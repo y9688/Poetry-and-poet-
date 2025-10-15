@@ -1,0 +1,37 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ poem.title }} - شعر وشاعر{% endblock %}
+
+{% block content %}
+    <div class="poem-content">
+        <h2>{{ poem.title }}</h2>
+        <p class="poet-name">للشاعر: <a href="{{ url_for('poet_detail', poet_id=poem.poet_id) }}">{{ poem.poet_name }}</a></p>
+        {% if poem.era_id %}
+            <p>العصر: <a href="{{ url_for('era_detail', era_id=poem.era_id) }}">{{ poem.era_name }}</a></p>
+        {% endif %}
+        {% if poem.topic %}
+            <p>الموضوع: {{ poem.topic }}</p>
+        {% endif %}
+        {% if poem.meter %}
+            <p>البحر: {{ poem.meter }}</p>
+        {% endif %}
+        {% if poem.rhyme %}
+            <p>القافية: {{ poem.rhyme }}</p>
+        {% endif %}
+
+        <div class="poem-text">
+            {% for line in poem.text.split('\n') %}
+                <p>{{ line }}</p>
+            {% endfor %}
+        </div>
+
+        {% if poem.audio_url %}
+            <audio controls>
+                <source src="{{ poem.audio_url }}" type="audio/mpeg">
+                متصفحك لا يدعم العنصر الصوتي.
+            </audio>
+        {% endif %}
+    </div>
+{% endblock %}
+

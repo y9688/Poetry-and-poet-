@@ -1,0 +1,27 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ era.name }} - شعر وشاعر{% endblock %}
+
+{% block content %}
+    <h2>العصر: {{ era.name }}</h2>
+
+    <h3>شعراء هذا العصر</h3>
+    <ul class="poet-list">
+        {% for poet in poets %}
+            <li><a href="{{ url_for('poet_detail', poet_id=poet.id) }}">{{ poet.name }}</a></li>
+        {% else %}
+            <li>لا يوجد شعراء معروفون في هذا العصر بعد.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>قصائد من هذا العصر</h3>
+    <ul class="poem-list">
+        {% for poem in poems %}
+            <li><a href="{{ url_for('poem_detail', poem_id=poem.id) }}">{{ poem.title }}</a> (للشاعر: <a href="{{ url_for('poet_detail', poet_id=poem.poet_id) }}">{{ poem.poet_name }}</a>)</li>
+        {% else %}
+            <li>لا توجد قصائد معروفة في هذا العصر بعد.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
+

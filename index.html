@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+
+{% block title %}الرئيسية - شعر وشاعر{% endblock %}
+
+{% block content %}
+    <h2>أحدث القصائد</h2>
+    <div class="poem-list">
+        {% for poem in poems %}
+            <div class="poem-item">
+                <h3><a href="{{ url_for('poem_detail', poem_id=poem.id) }}">{{ poem.title }}</a></h3>
+                <p>للشاعر: <a href="{{ url_for('poet_detail', poet_id=poem.poet_id) }}">{{ poem.poet_name }}</a></p>
+            </div>
+        {% else %}
+            <p>لا توجد قصائد لعرضها.</p>
+        {% endfor %}
+    </div>
+
+    <h2>الشعراء</h2>
+    <div class="poet-list">
+        {% for poet in poets %}
+            <div class="poet-item">
+                <a href="{{ url_for('poet_detail', poet_id=poet.id) }}">{{ poet.name }}</a>
+            </div>
+        {% else %}
+            <p>لا يوجد شعراء لعرضهم.</p>
+        {% endfor %}
+    </div>
+
+    <h2>العصور الأدبية</h2>
+    <div class="era-list">
+        {% for era in eras %}
+            <div class="era-item">
+                <a href="{{ url_for('era_detail', era_id=era.id) }}">{{ era.name }}</a>
+            </div>
+        {% else %}
+            <p>لا توجد عصور لعرضها.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
+
